@@ -25,7 +25,7 @@ void AddonLoad(AddonAPI_t *api)
     G::MumbleLink = static_cast<Mumble::Data *>(G::APIDefs->DataLink_Get(DL_MUMBLE_LINK));
     G::NexusLink  = static_cast<NexusLinkData_t *>(G::APIDefs->DataLink_Get(DL_NEXUS_LINK));
 
-#ifdef DEBUG
+#ifdef _DEBUG
     Log::Debug("---> DEBUG BUILD <---");
 #else
     Log::Debug("---> RELEASE BUILD <---");
@@ -46,7 +46,7 @@ void AddonLoad(AddonAPI_t *api)
     if (const std::string patterns = GW2RE::RunDiag(); !patterns.empty())
     {
         Log::Critical("GW2RE pattern validation failed");
-#ifdef DEBUG
+#ifdef _DEBUG
         Log::Debug(patterns);
 #endif
         return;
@@ -81,7 +81,7 @@ void AddonLoad(AddonAPI_t *api)
     G::APIDefs->GUI_Register(RT_OptionsRender, OnOptionsRender);
     G::APIDefs->Events_Subscribe(EV_MUMBLE_IDENTITY_UPDATED, Events::OnMumbleIdentityUpdated);
 
-#ifdef DEBUG
+#ifdef _DEBUG
     G::APIDefs->InputBinds_RegisterWithString("KB_COORD_DUMPER", CoordDumper, "CTRL+B");
 #endif
 }
@@ -97,7 +97,7 @@ void AddonUnload()
     G::APIDefs->GUI_Deregister(OnOptionsRender);
     G::APIDefs->Events_Unsubscribe(EV_MUMBLE_IDENTITY_UPDATED, Events::OnMumbleIdentityUpdated);
 
-#ifdef DEBUG
+#ifdef _DEBUG
     G::APIDefs->InputBinds_Deregister("KB_COORD_DUMPER");
 #endif
 }

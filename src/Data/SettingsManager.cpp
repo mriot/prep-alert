@@ -49,7 +49,7 @@ namespace
     };
     Settings settings = defaultSettings;
 
-#ifdef DEBUG
+#ifdef _DEBUG
     bool debugWindowEnabled = true;
 #else
     bool debugWindowEnabled = false;

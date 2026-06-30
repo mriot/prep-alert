@@ -52,7 +52,7 @@ namespace Hooks
             return;
         }
 
-#ifdef DEBUG
+#ifdef _DEBUG
         Log::Debug(std::format("SetMapFloorLevel() address: 0x{:X}", (uint64_t)fnSetMapFloorLevel));
 #endif
 

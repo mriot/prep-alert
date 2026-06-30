@@ -33,6 +33,6 @@ namespace Utils
     ImVec2 PivotToImVec2(Pivot pivot);
 }
 
-#ifdef DEBUG
+#ifdef _DEBUG
 void CoordDumper(const char *aIdentifier, bool isDown);
 #endif

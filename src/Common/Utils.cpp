@@ -138,7 +138,7 @@ namespace Utils
 /// DEBUG UTILITIES
 /// ----------------------------------------------------------------------------------------------------
 
-#ifdef DEBUG
+#ifdef _DEBUG
 void CoordDumper(const char *aIdentifier, const bool isDown)
 {
     if (isDown)

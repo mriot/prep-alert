@@ -7,10 +7,10 @@
 #include <Common/Globals.h>
 #include <Common/Types.h>
 #include <Data/SettingsManager.h>
-#include <gw2re/Game/Char/ChBuffMgr.h>
 #include <gw2re/Game/Char/ChCliContext.h>
-#include <gw2re/Game/Char/ChCombatant.h>
 #include <gw2re/Game/Char/Character.h>
+#include <gw2re/Game/Combat/CbBuffMgr.h>
+#include <gw2re/Game/Combat/CbCombatant.h>
 #include <gw2re/Game/PropContext.h>
 #include <UI/Overlay/Overlay.h>
 #include <chrono>
@@ -59,9 +59,12 @@ namespace
         GW2RE::CPropContext propCtx    = GW2RE::CPropContext::Get();
         GW2RE::CCharCliContext cctx    = propCtx.GetCharCliCtx();
         GW2RE::CCharacter character    = cctx.GetControlledCharacter();
-        GW2RE::CCombatant combatant    = character.GetCombatant();
-        GW2RE::CBuffMgr buffMgr        = combatant.GetBuffMgr();
-        const GW2RE::BuffBar_t buffBar = buffMgr.GetBuffBar();
+        GW2RE::CCombatant combatant = character.GetCombatant();
+        GW2RE::BuffMgr_t *buffMgr   = combatant.GetBuffMgr();
+        if (!buffMgr)
+            return ids;
+
+        const auto &buffBar = buffMgr->BuffBar;
 
         for (size_t i = 0; i < buffBar.Capacity; ++i)
         {
