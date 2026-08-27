@@ -61,5 +61,5 @@ if not defined _minute set "_minute=0"
 set /a var_res=_hour * 60 + _minute
 >> "src\Version.h" echo #define V_REVISION %var_res%
 
-echo Created src\Version.h: %_yyyy%-%_mm%-%_dd% %_hour%:%_minute% (revision=%var_res%)
+echo CREATED src\Version.h: %_yyyy%.%_mm%.%_dd%.%var_res% (%_hour%:%_minute%)
 exit /b 0

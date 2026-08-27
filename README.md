@@ -23,10 +23,10 @@ If no special buffs are available for the current encounter, you’ll be alerted
 
 ## Buff Choices
 
-The buff choices are based on the [Instanced Species List](https://docs.google.com/spreadsheets/d/135Iac7sWfB55kn3kFXWULneu4VfqmK8JqCHCrx3_ZMo/) and focus on general usefulness rather than aiming for the _absolute_ tryhard setup.  
+The buff choices are based on
+the [Instanced Species List](https://docs.google.com/spreadsheets/d/135Iac7sWfB55kn3kFXWULneu4VfqmK8JqCHCrx3_ZMo/) and
+focus on general usefulness rather than aiming for the _absolute_ tryhard setup.  
 Let me know if you think anything should be changed.
-
-Current definitions can be viewed using the [interactive mapping tool](https://riotcoding.com/gw2/prepalert/mapping/).
 
 ## Options
 
@@ -38,22 +38,24 @@ Current definitions can be viewed using the [interactive mapping tool](https://r
 ### Positioning
 
 For simple positioning, the _overlay anchor_ is synced with the _overlay content origin_.  
-This means that if you move the overlay for example to the bottom-right corner of your screen, the reminders will also expand from the bottom-right corner, ensuring they are always visible.
+This means that if you move the overlay for example to the bottom-right corner of your screen, the reminders will also
+expand from the bottom-right corner, ensuring they are always visible.
 
 If you want more control, you can disable syncing and adjust the anchor and origin separately.
 
-The X and Y offset sliders can be clicked and dragged to quickly adjust the position. They specify the distance in pixels from the selected anchor point.
+The X and Y offset sliders can be clicked and dragged to quickly adjust the position. They specify the distance in
+pixels from the selected anchor point.
 
 ## Limitations
 
 - Detection is position-based only and does not account for:
-  - Boss phases or mechanics
-  - Selected dungeon paths
-  - Normal vs. challenge mode fractals
+    - Boss phases or mechanics
+    - Selected dungeon paths
+    - Normal vs. challenge mode fractals
 
-## 📥 Installation
+## Installation
 
-> [!Caution]   
+> [!Caution]
 > Modifying Guild Wars 2 through any third-party software is not supported by ArenaNet.  
 > Use this addon at your own risk.
 
@@ -62,7 +64,7 @@ The X and Y offset sliders can be clicked and dragged to quickly adjust the posi
 Manual installation:
 
 1. Download the latest [`PrepAlert.dll`](https://github.com/mriot/prep-alert/releases/latest/download/PrepAlert.dll)
-2. Put the file into your Guild Wars 2 Nexus addons folder (e.g., `C:/Program Files/Guild Wars 2/addons`)  
+2. Put the file into your Guild Wars 2 Nexus addons folder (e.g., `C:/Program Files/Guild Wars 2/addons`)
 3. Enable the addon in-game in Nexus
 
 ## Technical Stuff
@@ -71,7 +73,7 @@ The addon is written in C++20 for the [Nexus addon platform](https://raidcore.gg
 The scripts for map data fetching and processing are written in Python 3.11.
 
 > [!Note]
-> In order to have the addon open source, some sensitive parts were moved to a closed-source dependency.  
+> In order to have the addon open source, some sensitive parts were moved to a closed-source dependency.
 
 ### Memory Reading ⚠️
 
@@ -82,12 +84,10 @@ A small portion of the addon relies on memory reading to
 
 ### Map Data
 
-Map data, originally fetched from the GW2 Wiki, is processed by [the map data patcher](./scripts/map_data_patcher/main.py) to produce `src/maps.json`.  
-During this step, the patcher updates sector definitions by adding buff information, or creating additional sectors where necessary.
-
-Custom sectors were created using an [interactive mapping tool](https://riotcoding.com/gw2/prepalert/mapping/).
-
-> Currently, custom floors for some maps are not displayed correctly in the mapping tool
+Map data, originally fetched from the GW2 Wiki, is processed
+by [the map data patcher](./scripts/map_data_patcher/main.py) to produce `src/maps.json`.  
+During this step, the patcher updates sector definitions by adding buff information, or creating additional sectors
+where necessary.
 
 ### Dependencies
 
@@ -99,6 +99,7 @@ Custom sectors were created using an [interactive mapping tool](https://riotcodi
 
 - Raidcore's Nexus addon platform and community (especially Delta)
 - The Gw2 Wiki, for a usable map data API and map widgets
-- The folks who created the [Instanced Species List](https://docs.google.com/spreadsheets/d/135Iac7sWfB55kn3kFXWULneu4VfqmK8JqCHCrx3_ZMo/)
+- The folks who created
+  the [Instanced Species List](https://docs.google.com/spreadsheets/d/135Iac7sWfB55kn3kFXWULneu4VfqmK8JqCHCrx3_ZMo/)
 - Elis, Baste, Everless, and especially Bird for support and testing
 - The `[ty]` guild and especially Devin for all stuff regarding Dungeons ♡

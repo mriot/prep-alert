@@ -74,7 +74,7 @@ PATCHES = [
             NewSector(
                 sector_id=-1,
                 name="Arkk",
-                buffs=Buffs(utility=SCARLETS_ARMIES_SLAYING, sigil_slaying=INQUEST_SIGIL),
+                buffs=Buffs(utility=SCARLETS_ARMIES_SLAYING),
                 bounds=[
                     [11348, 6063],
                     [11344, 6235],
